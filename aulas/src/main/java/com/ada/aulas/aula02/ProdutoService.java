@@ -48,6 +48,11 @@ public class ProdutoService {
         return produtoRepository.save(produto);
     }
 
+    public Produto buscarPorSku(String sku){
+        return produtoRepository.findBySku(sku)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado com SKU: " + sku));
+    }
+
     public Produto buscarPorId(Long id) {
         return produtoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado com ID: " + id));

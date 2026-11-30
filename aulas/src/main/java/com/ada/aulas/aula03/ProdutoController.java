@@ -2,8 +2,10 @@ package com.ada.aulas.aula03;
 
 import com.ada.aulas.aula02.Produto;
 import com.ada.aulas.aula02.ProdutoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -20,7 +22,8 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public ResponseEntity<Produto> cadastrar(@RequestBody Produto produto) {
+    public ResponseEntity<Produto> cadastrar(@RequestBody @Valid ProdutoRequest produtoRequest) {
+        Produto produto = produtoRequest.toEntity();
         Produto salvo = produtoService.cadastrar(produto);
         // Dica para o live coding: mostre o que acontece se retornarmos ResponseEntity.ok(salvo) (200)
         // quando o contrato REST exige 201 Created — o teste status().isCreated() falha na hora!
