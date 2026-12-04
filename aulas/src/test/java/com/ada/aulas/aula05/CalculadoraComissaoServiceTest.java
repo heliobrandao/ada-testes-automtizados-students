@@ -21,7 +21,15 @@ class CalculadoraComissaoServiceTest {
     @Test
     @DisplayName("Deve calcular comissão base corretamente para cada nível de vendedor (3%, 5%, 7% e 10%)")
     void deveCalcularComissaoBasePorNivel() {
+        VendaMensal vendaJunior = new VendaMensal("Ana", NivelVendedor.JUNIOR, 10_000.0, false, 0);
+        VendaMensal vendaPleno = new VendaMensal("Bruno", NivelVendedor.PLENO, 10_000.0, false, 0);
+        VendaMensal vendaSenior = new VendaMensal("Carla", NivelVendedor.SENIOR, 10_000.0, false, 0);
+        VendaMensal vendaEspecialista = new VendaMensal("Diego", NivelVendedor.ESPECIALISTA, 10_000.0, false, 0);
 
+        assertEquals(300.0, calculadora.calcularComissao(vendaJunior), 0.001);
+        assertEquals(500.0, calculadora.calcularComissao(vendaPleno), 0.001);
+        assertEquals(700.0, calculadora.calcularComissao(vendaSenior), 0.001);
+        assertEquals(1000.0, calculadora.calcularComissao(vendaEspecialista), 0.001);
     }
 
     @Test
