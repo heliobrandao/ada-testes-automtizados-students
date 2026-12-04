@@ -27,6 +27,8 @@ public class CupomDescontoService {
         Cupom cupom = cupomRepository.findByCodigo(codigoNormalizado)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Cupom não encontrado."));
 
+
+
         return 0;
     }
 
